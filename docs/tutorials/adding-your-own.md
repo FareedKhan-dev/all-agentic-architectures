@@ -82,10 +82,11 @@ __all__ = [
 
 ## 3. Smoke-test before papermilling
 
+Activate the virtual environment and register the notebook kernel as shown in
+[Quickstart](../getting-started/quickstart.md#run-all-36-architectures-end-to-end).
+
 ```bash
-PYTHONIOENCODING=utf-8 .venv/Scripts/python.exe -c \
-  "from agentic_architectures.architectures import YourArchitecture; \
-   r = YourArchitecture().run('test'); print(r.metadata); print(r.output)"
+python -X utf8 -c "from agentic_architectures.architectures import YourArchitecture; r = YourArchitecture().run('test'); print(r.metadata); print(r.output)"
 ```
 
 ## 4. Write the notebook builder
@@ -107,17 +108,15 @@ Use `scripts/build_NN_<existing>.py` (e.g. `build_15_rlhf.py`) as a starting tem
 Build it:
 
 ```bash
-.venv/Scripts/python.exe scripts/build_NN_your_name.py
+python scripts/build_NN_your_name.py
 ```
 
 ## 5. Execute + tailor
 
 ```bash
-.venv/Scripts/python.exe -m papermill notebooks/NN_your_name.ipynb \
-                                       notebooks/NN_your_name.ipynb \
-                                       --kernel python3
+python -m papermill notebooks/NN_your_name.ipynb notebooks/NN_your_name.ipynb --kernel agentic-architectures
 
-.venv/Scripts/python.exe scripts/tailor_NN_commentary.py
+python scripts/tailor_NN_commentary.py
 ```
 
 The tailor regex-parses your machine-readable `print()` lines and rewrites §9 with concrete numbers. See `scripts/tailor_15_commentary.py` for the template.

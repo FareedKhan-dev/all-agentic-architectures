@@ -54,18 +54,29 @@ for cls in (Reflection, AgenticRAG, ChainOfVerification):
 
 ## Run all 36 architectures end-to-end
 
-Every notebook is fully runnable. From the repo root:
+Every notebook is fully runnable. Use a repository checkout and activate your
+virtual environment as described in [Contributing](https://github.com/FareedKhan-dev/all-agentic-architectures/blob/main/CONTRIBUTING.md).
+Install the notebook runner and register a kernel from that environment:
 
 ```bash
-.venv/Scripts/python.exe -m papermill notebooks/18_reflexion.ipynb /tmp/out.ipynb --kernel python3
+python -m pip install -e ".[dev,test]"
+python -m ipykernel install --sys-prefix --name agentic-architectures
+```
+
+With your provider extra installed and API credentials configured, run a notebook
+from the repository root. This command works on Windows, macOS and Linux when
+the environment is active, and writes the executed example to a separate file:
+
+```bash
+python -m papermill notebooks/18_reflexion.ipynb reflexion-run.ipynb --kernel agentic-architectures
 ```
 
 Or use the build scripts to regenerate them:
 
 ```bash
-.venv/Scripts/python.exe scripts/build_18_reflexion.py
-.venv/Scripts/python.exe -m papermill notebooks/18_reflexion.ipynb notebooks/18_reflexion.ipynb --kernel python3
-.venv/Scripts/python.exe scripts/tailor_18_commentary.py
+python scripts/build_18_reflexion.py
+python -m papermill notebooks/18_reflexion.ipynb notebooks/18_reflexion.ipynb --kernel agentic-architectures
+python scripts/tailor_18_commentary.py
 ```
 
 ## Next
